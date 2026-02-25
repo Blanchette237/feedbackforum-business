@@ -1,84 +1,82 @@
 package com.cmr.dev.feedbackforum.business.service;
 
-import com.cmr.dev.feedbackforum.business.exception.FeedbackforumBusinessException;
-  
-
 import java.nio.file.AccessDeniedException;
-import java.util.ArrayList;
 import java.util.List;
 
-import javax.annotation.Resource;
-
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.BeanUtils;
 import org.springframework.data.jpa.repository.JpaRepository;
- 
 
-public interface IAbstractFeedbackforumService<Entity, BasicDTO, FullDTO extends BasicDTO, IEntityDAO extends JpaRepository<Entity, Integer>> {
+import com.cmr.dev.feedbackforum.business.exception.FeedbackforumBusinessException;
+
+public interface IAbstractFeedbackforumService<Entity, BasicDTO, FullDTO extends BasicDTO,
+		IEntityDAO extends JpaRepository<Entity, Integer>> {
 
 	/**
-	 * Create an new entity
-	 * 
-	 * @param ent : POJO to create
-	 * @return
+	 * Create a new entity.
+	 *
+	 * @param ent : DTO to create
+	 * @return the created DTO with its generated id
 	 * @throws FeedbackforumBusinessException
 	 */
 	public FullDTO create(FullDTO ent) throws FeedbackforumBusinessException;
 
 	/**
-	 * Update an entity
-	 * 
-	 * @param entToUpdate
-	 * @throws FeedbackforumBusinessException,AccessDeniedException
+	 * Update an existing entity.
+	 *
+	 * @param entToUpdate : DTO with updated values
+	 * @throws FeedbackforumBusinessException if the entity does not exist
+	 * @throws AccessDeniedException
 	 */
 	public FullDTO update(FullDTO entToUpdate) throws FeedbackforumBusinessException, AccessDeniedException;
 
 	/**
-	 * Delete an entity
-	 * 
-	 * @param id : Entity'Id to delete
+	 * Delete an entity by its id.
+	 *
+	 * @param id : id of the entity to delete
 	 * @throws FeedbackforumBusinessException
 	 * @throws AccessDeniedException
 	 */
 	public void deleteById(int id) throws FeedbackforumBusinessException, AccessDeniedException;
 
 	/**
-	 * Find All Entity
-	 * 
-	 * @return
+	 * Find all entities, returned as BasicDTOs.
+	 *
+	 * @return list of BasicDTOs
 	 */
 	public List<BasicDTO> findAll();
 
 	/**
-	 * Found Entity By Id
-	 * 
-	 * @param id : Entity's Id to found
-	 * @return
-	 * @throws FeedbackforumBusinessException
+	 * Find an entity by its id, returned as a FullDTO.
+	 *
+	 * @param id : id of the entity
+	 * @return FullDTO
+	 * @throws FeedbackforumBusinessException if not found
 	 */
 	public FullDTO findById(int id) throws FeedbackforumBusinessException;
 
 	/**
-	 * Teste l'existence d'une Entité par son id
-	 * 
+	 * Check whether an entity with the given id exists.
+	 *
 	 * @param id
-	 * @return
-	 * @throws IndyliBusinessException
+	 * @return true if the entity exists
+	 * @throws FeedbackforumBusinessException
 	 */
 	public boolean ifEntityExistById(int id) throws FeedbackforumBusinessException;
 
 	/**
-	 * Recupere un DTO par son id
+	 * Find an entity by its id, mapped to the requested DTO type.
+	 *
+	 * @param id
+	 * @param type : target DTO class
+	 * @return DTO of the requested type
+	 * @throws FeedbackforumBusinessException if not found
 	 */
 	public <T extends BasicDTO> T findById(int id, Class<T> type) throws FeedbackforumBusinessException;
 
 	/**
-	 * Retourne la reference du DAO en cours
-	 * 
-	 * @return
+	 * Returns the DAO (repository) for the current entity type.
+	 *
+	 * @return IEntityDAO
 	 */
 	public IEntityDAO getDAO();
-
-	 
 
 }
